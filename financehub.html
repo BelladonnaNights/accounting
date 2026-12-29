@@ -641,43 +641,7 @@ function listenCollection(name, setter, onReady) {
 }
 
 // ── Seed data (first run only) ─────────────────────────────────────────
-const SEED_EVENTS = [
-  {date:'2026-01-08',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-01-15',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-01-18',venue:'The Coaster',city:'Puyallup',type:'Sing-Along',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-01-22',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-01-29',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-05',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-10',venue:'The Coaster',city:'Puyallup',type:'Sing-Along',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-12',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-18',venue:'The Forum',city:'Puyallup',type:'Sing-Along',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-19',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-20',venue:'McMillins Farm',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-02-26',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-03-03',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Cash',check:''},
-  {date:'2026-03-05',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-03-10',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Cash',check:''},
-  {date:'2026-03-17',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Cash',check:''},
-  {date:'2026-03-18',venue:'The Coaster',city:'Puyallup',type:'Book Trivia',host:'Eddy',tier:'Beginner $100',fee:200,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-03-19',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-03-24',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Cash',check:''},
-  {date:'2026-03-25',venue:'The Forum',city:'Puyallup',type:'Book Trivia',host:'Eddy',tier:'Beginner $100',fee:200,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-03-26',venue:'The Coaster',city:'Puyallup',type:'Sing-Along - Bad Bunny',host:'Eddy',tier:'Beginner $100',fee:200,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-03-27',venue:'The Coaster',city:'Puyallup',type:'Karaoke - Private Hire',host:'Ahnna',tier:'Beginner $100',fee:150,hostPay:150,paid:true,method:'Cash',check:''},
-  {date:'2026-03-31',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Check',check:'1021'},
-  {date:'2026-04-07',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Check',check:'1061'},
-  {date:'2026-04-09',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-04-13',venue:'The Coaster',city:'Puyallup',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:false,method:'',check:''},
-  {date:'2026-04-14',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Check',check:'1063'},
-  {date:'2026-04-16',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-04-20',venue:'The Coaster',city:'Puyallup',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Check',check:'1026'},
-  {date:'2026-04-21',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:true,method:'Check',check:'1064'},
-  {date:'2026-04-22',venue:'The Forum',city:'Puyallup',type:'Book Trivia - Chart Topper',host:'Eddy',tier:'Beginner $100',fee:200,hostPay:100,paid:false,method:'',check:''},
-  {date:'2026-04-23',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:true,method:'Cash',check:''},
-  {date:'2026-04-27',venue:'The Coaster',city:'Puyallup',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:false,method:'',check:''},
-  {date:'2026-04-28',venue:'Action',city:'Sumner',type:'Music Bingo',host:'Miguel',tier:'Bingo $75',fee:150,hostPay:75,paid:false,method:'',check:''},
-  {date:'2026-04-30',venue:'The Coaster',city:'Puyallup',type:'Karaoke',host:'Eddy',tier:'Beginner $100',fee:150,hostPay:100,paid:false,method:'',check:''},
-];
+const SEED_EVENTS = [];
 const SEED_BILLS = [
   {name:'Karafun - Ahnna',cost:49,due:'1st',cat:'Karaoke Software',notes:''},
   {name:'Google Workspace',cost:55.65,due:'2nd',cat:'Web & Hosting',notes:''},
@@ -688,21 +652,8 @@ const SEED_BILLS = [
   {name:'Quicken',cost:9.99,due:'30th',cat:'Finance Tools',notes:''},
   {name:'Claude',cost:20,due:'?',cat:'AI Tools',notes:''},
 ];
-const SEED_EXPENSES = [
-  {date:'2026-01-15',desc:'Wireless microphone',cat:'Equipment',amount:89,deductible:true,notes:'Receipt #1042'},
-  {date:'2026-02-03',desc:'Fuel - Puyallup gigs',cat:'Travel',amount:45,deductible:true,notes:''},
-  {date:'2026-02-20',desc:'Bingo cards & supplies',cat:'Supplies',amount:32,deductible:true,notes:''},
-  {date:'2026-03-10',desc:'Facebook ad boost',cat:'Marketing',amount:50,deductible:true,notes:''},
-  {date:'2026-03-18',desc:'Fuel - March events',cat:'Travel',amount:60,deductible:true,notes:''},
-  {date:'2026-04-05',desc:'Laptop stand',cat:'Equipment',amount:35,deductible:true,notes:''},
-  {date:'2026-04-12',desc:'Fuel - April events',cat:'Travel',amount:55,deductible:true,notes:''},
-  {date:'2026-04-20',desc:'Host dinner - team',cat:'Meals',amount:78,deductible:false,notes:'50% deductible - verify with CPA'},
-];
-const SEED_DEPOSITS = [
-  {date:'2026-04-08',venue:'Action',amount:300,received:true,notes:''},
-  {date:'2026-04-15',venue:'The Coaster',amount:150,received:true,notes:''},
-  {date:'2026-04-23',venue:'The Coaster',amount:150,received:true,notes:'Extra $50'},
-];
+const SEED_EXPENSES = [];
+const SEED_DEPOSITS = [];
 
 async function seedIfEmpty() {
   const snap = await getDocs(collection(db,'events'));
